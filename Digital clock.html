@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111827;
+            font-family: Arial, sans-serif;
+        }
+
+        .clock-box {
+            background: #1f2937;
+            padding: 40px 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .clock {
+            color: #00ffcc;
+            font-size: 50px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px #00ffcc;
+        }
+
+        #ap {
+            font-size: 25px;
+            margin-left: 10px;
+            color: #ffcc00;
+            text-shadow: 0 0 10px #ffcc00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock-box">
+
+        <h1>Digital Clock</h1>
+
+        <div class="clock">
+            <span id="hours">00</span> :
+            <span id="min">00</span> :
+            <span id="sec">00</span>
+            <span id="ap">AM</span>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let h = document.getElementById("hours");
+        let m = document.getElementById("min");
+        let s = document.getElementById("sec");
+        let a = document.getElementById("ap");
+
+        function showTime() {
+
+            let d = new Date();
+
+            let hours = d.getHours();
+            let min = d.getMinutes();
+            let sec = d.getSeconds();
+
+            let ampm = "AM";
+
+            if (hours >= 12) {
+                ampm = "PM";
+            }
+
+            if (hours > 12) {
+                hours = hours - 12;
+            }
+
+            if (hours == 0) {
+                hours = 12;
+            }
+
+            hours = String(hours).padStart(2, "0");
+            min = String(min).padStart(2, "0");
+            sec = String(sec).padStart(2, "0");
+
+            h.innerHTML = hours;
+            m.innerHTML = min;
+            s.innerHTML = sec;
+            a.innerHTML = ampm;
+        }
+
+        showTime();
+
+        setInterval(showTime, 1000);
+
+    </script>
+
+</body>
+
+</html>
+
